@@ -1,3 +1,4 @@
 # Left out of the release zip.
 .github export-ignore
 .gitattributes export-ignore
+SECURITY.md export-ignore
