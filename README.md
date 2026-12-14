@@ -5,8 +5,6 @@
 
 <h1 align="center">SYNQT Payments for WooCommerce</h1>
 
-> **Status: draft.** This plugin has not been tested against the live SYNQT platform and needs sign-off from a named SYNQT owner before it is given to any merchant.
-
 Accept payments in WooCommerce through the SYNQT Payment Web App, SYNQT's hosted payment page.
 
 ## What it does
@@ -96,11 +94,24 @@ Errors are always logged under **WooCommerce > Status > Logs** with the source `
 - **Orders stay pending:** callbacks are not reaching the site. Check that the callback URL loads from outside your network.
 - **Order on hold after payment:** SYNQT reported an amount, currency or test flag that does not match the order. Compare the order with the payment in the SYNQT back-office before fulfilling it.
 
+## Security
+
+- The order is only ever updated from the payment status the SYNQT API returns. The callback and the shopper's return only trigger a status check.
+- A callback is only acted on for a payment ID this plugin issued for that order. Anything else gets a 404 and costs no API call.
+- Status checks when a shopper reloads the order-received page are limited to one every 10 seconds per order. If SYNQT answers with HTTP 429, the plugin pauses all its SYNQT calls for the time SYNQT asks (5 seconds to 5 minutes).
+- Only administrators can see or change the Merchant ID, keys and environment, including through the WooCommerce REST API. Other users with access to WooCommerce settings can change everything else.
+- Card and bank details are entered on SYNQT's page and never reach your site.
+
+To report a vulnerability, see [SECURITY.md](SECURITY.md).
+
 ## Limitations
 
 - **Refunds** are not supported in the plugin because the SYNQT API has no refund endpoint. Refund through the SYNQT back-office.
-- **Live Payment Web App domain** is set to `https://payment.synqt.io/` and still needs confirming with SYNQT (`ENVIRONMENTS` in `includes/class-wc-gateway-synqt.php`).
 - **Keys are stored** in the WordPress database (`wp_options`), as is standard for WooCommerce gateways.
+
+## Licence
+
+GPL-3.0-or-later. See [LICENSE](LICENSE). Changes in each release are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## References
 
