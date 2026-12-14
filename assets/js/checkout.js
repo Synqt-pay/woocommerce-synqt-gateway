@@ -1,5 +1,5 @@
 /**
- * Registers SYNQT with the Checkout block. Plain JS (no build step) using the
+ * Registers Synqt with the Checkout block. Plain JS (no build step) using the
  * globals WooCommerce and WordPress already load on the checkout page.
  */
 ( function () {
@@ -9,7 +9,7 @@
 	const { decodeEntities } = window.wp.htmlEntities;
 
 	const settings = getSetting( 'synqt_data', {} );
-	const title = decodeEntities( settings.title || 'SYNQT' );
+	const title = decodeEntities( settings.title || 'Synqt' );
 	const Description = () =>
 		createElement( 'p', null, decodeEntities( settings.description || '' ) );
 
