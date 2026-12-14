@@ -1,6 +1,6 @@
 <?php
 /**
- * Registers SYNQT with the Cart and Checkout blocks.
+ * Registers Synqt with the Cart and Checkout blocks.
  *
  * @package SynqtGateway
  */
@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 use Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType;
 
 /**
- * SYNQT payment method type for the Checkout block.
+ * Synqt payment method type for the Checkout block.
  */
 final class Synqt_Blocks_Integration extends AbstractPaymentMethodType {
 

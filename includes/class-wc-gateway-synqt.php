@@ -1,13 +1,13 @@
 <?php
 /**
- * SYNQT Payment Web App (hosted redirect) gateway.
+ * Synqt Payment Web App (hosted redirect) gateway.
  *
  * Flow (https://developers.synqt.io/api/payin-webapp.html):
  * 1. process_payment() picks a unique idPayin, requests an auth token limited
  *    to that payin and the exact order amount, and redirects the shopper to
  *    the Payment Web App.
  * 2. The shopper pays and is sent back to the order-received page.
- * 3. SYNQT POSTs {"idEntity": "<idPayin>"} to /wc-api/synqt/ on each status
+ * 3. Synqt POSTs {"idEntity": "<idPayin>"} to /wc-api/synqt/ on each status
  *    change. Callbacks are unsigned, so neither the callback nor the browser
  *    return is trusted: both only trigger sync_payin(), which reads the
  *    authoritative status from GET /payins/{idPayin}.
@@ -18,7 +18,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * SYNQT payment gateway.
+ * Synqt payment gateway.
  */
 class WC_Gateway_Synqt extends WC_Payment_Gateway {
 
@@ -34,7 +34,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 			'api'    => 'https://api.stable.aopay.io',
 			'webapp' => 'https://payment.stable.aopay.io/',
 		),
-		// TODO: confirm the live Payment Web App domain with SYNQT; the docs only show the sandbox one.
+		// TODO: confirm the live Payment Web App domain with Synqt; the docs only show the sandbox one.
 		'no'     => array(
 			'api'    => 'https://api.synqt.io',
 			'webapp' => 'https://payment.synqt.io/',
@@ -62,8 +62,8 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 	 */
 	public function __construct() {
 		$this->id                 = self::ID;
-		$this->method_title       = __( 'SYNQT', 'synqt-gateway' );
-		$this->method_description = __( 'Redirects shoppers to the SYNQT Payment Web App.', 'synqt-gateway' );
+		$this->method_title       = __( 'Synqt', 'synqt-gateway' );
+		$this->method_description = __( 'Redirects shoppers to the Synqt Payment Web App.', 'synqt-gateway' );
 		$this->has_fields         = false;
 		$this->supports           = array( 'products' );
 		$this->icon               = file_exists( dirname( SYNQT_GATEWAY_FILE ) . '/assets/images/icon.png' ) ? plugins_url( 'assets/images/icon.png', SYNQT_GATEWAY_FILE ) : '';
@@ -93,28 +93,28 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 			'checkout'      => array(
 				'title'       => __( 'Checkout', 'synqt-gateway' ),
 				'type'        => 'title',
-				'description' => __( 'How SYNQT appears to shoppers.', 'synqt-gateway' ),
+				'description' => __( 'How Synqt appears to shoppers.', 'synqt-gateway' ),
 			),
 			'enabled'       => array(
 				'title'   => __( 'Enable/Disable', 'synqt-gateway' ),
 				'type'    => 'checkbox',
-				'label'   => __( 'Enable SYNQT payments', 'synqt-gateway' ),
+				'label'   => __( 'Enable Synqt payments', 'synqt-gateway' ),
 				'default' => 'no',
 			),
 			'title'         => array(
 				'title'   => __( 'Title', 'synqt-gateway' ),
 				'type'    => 'text',
-				'default' => __( 'Pay with SYNQT', 'synqt-gateway' ),
+				'default' => __( 'Pay with Synqt', 'synqt-gateway' ),
 			),
 			'description'   => array(
 				'title'   => __( 'Description', 'synqt-gateway' ),
 				'type'    => 'textarea',
-				'default' => __( 'You will be redirected to SYNQT to complete your payment securely.', 'synqt-gateway' ),
+				'default' => __( 'You will be redirected to Synqt to complete your payment securely.', 'synqt-gateway' ),
 			),
 			'connection'    => array(
 				'title'       => __( 'Connection', 'synqt-gateway' ),
 				'type'        => 'title',
-				'description' => __( 'Enter the credentials SYNQT issued for the selected environment. When you switch environment, replace them with that environment\'s credentials.', 'synqt-gateway' ),
+				'description' => __( 'Enter the credentials Synqt issued for the selected environment. When you switch environment, replace them with that environment\'s credentials.', 'synqt-gateway' ),
 			),
 			'testmode'      => array(
 				'title'   => __( 'Environment', 'synqt-gateway' ),
@@ -133,12 +133,12 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 			'private_key'   => array(
 				'title'       => __( 'Private key', 'synqt-gateway' ),
 				'type'        => 'textarea',
-				'description' => __( 'PEM RSA private key whose public key is registered with SYNQT. Preferred over the secret key.', 'synqt-gateway' ),
+				'description' => __( 'PEM RSA private key whose public key is registered with Synqt. Preferred over the secret key.', 'synqt-gateway' ),
 			),
 			'secret'        => array(
 				'title'       => __( 'Merchant secret key', 'synqt-gateway' ),
 				'type'        => 'password',
-				'description' => __( 'Deprecated by SYNQT. Only used when no private key is set.', 'synqt-gateway' ),
+				'description' => __( 'Deprecated by Synqt. Only used when no private key is set.', 'synqt-gateway' ),
 			),
 			'callbacks'     => array(
 				'title' => __( 'Payment status callbacks', 'synqt-gateway' ),
@@ -150,7 +150,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 				'placeholder'       => WC()->api_request_url( self::ID ),
 				'description'       => sprintf(
 					/* translators: %s: default callback URL */
-					__( 'Where SYNQT sends payment status callbacks. It must be reachable from the internet. Leave blank to use %s. A custom URL, such as a tunnel, must forward to that address.', 'synqt-gateway' ),
+					__( 'Where Synqt sends payment status callbacks. It must be reachable from the internet. Leave blank to use %s. A custom URL, such as a tunnel, must forward to that address.', 'synqt-gateway' ),
 					'<code>' . esc_html( WC()->api_request_url( self::ID ) ) . '</code>'
 				),
 				'sanitize_callback' => fn( $value ) => esc_url_raw( trim( stripslashes( (string) $value ) ), array( 'https', 'http' ) ),
@@ -162,7 +162,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 			'logging'         => array(
 				'title'       => __( 'Transaction logging', 'synqt-gateway' ),
 				'type'        => 'checkbox',
-				'label'       => __( 'Log SYNQT API requests, callbacks and payment statuses', 'synqt-gateway' ),
+				'label'       => __( 'Log Synqt API requests, callbacks and payment statuses', 'synqt-gateway' ),
 				'default'     => 'no',
 				'description' => sprintf(
 					/* translators: %s: link to the WooCommerce logs page */
@@ -301,7 +301,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 
 		$order->update_meta_data( self::ID_PAYIN_META, $id_payin );
 		$order->add_meta_data( self::ATTEMPT_META, $id_payin );
-		$order->add_order_note( sprintf( 'Redirected to SYNQT with idPayin %s.', $id_payin ) );
+		$order->add_order_note( sprintf( 'Redirected to Synqt with idPayin %s.', $id_payin ) );
 		$order->save();
 		$this->log( sprintf( 'Order %1$d: redirecting to %2$s with idPayin %3$s for %4$s %5$s.', $order->get_id(), $this->environment['webapp'], $id_payin, $amount, $order->get_currency() ), 'info' );
 
@@ -330,7 +330,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 	/**
 	 * Callback handler at /wc-api/synqt/. Responds and exits.
 	 *
-	 * SYNQT retries non-200 responses 4 times at 2 minute intervals.
+	 * Synqt retries non-200 responses 4 times at 2 minute intervals.
 	 */
 	public function handle_callback() {
 		// The callback body is a one-field JSON object, so 4 KB is plenty.
@@ -342,7 +342,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 		$known    = $order && $order->get_payment_method() === $this->id && in_array( $id_payin, $attempts, true );
 
 		// The ID is untrusted input, so it is length-limited and JSON-quoted in the log.
-		$this->log( sprintf( 'Callback for idPayin %1$s: %2$s.', wp_json_encode( substr( $id_payin, 0, 250 ) ), $known ? 'checking status' : 'no matching SYNQT order, replied 404' ), 'info' );
+		$this->log( sprintf( 'Callback for idPayin %1$s: %2$s.', wp_json_encode( substr( $id_payin, 0, 250 ) ), $known ? 'checking status' : 'no matching Synqt order, replied 404' ), 'info' );
 
 		if ( ! $known ) {
 			status_header( 404 );
@@ -363,7 +363,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 		$order    = wc_get_order( $order_id );
 		$id_payin = $order ? $order->get_meta( self::ID_PAYIN_META ) : '';
 
-		// Throttled per order so refreshing the page cannot flood the SYNQT API.
+		// Throttled per order so refreshing the page cannot flood the Synqt API.
 		if ( $id_payin && $order->has_status( 'pending' ) && ! get_transient( 'synqt_sync_' . $order->get_id() ) ) {
 			set_transient( 'synqt_sync_' . $order->get_id(), 1, 10 );
 			$this->sync_payin( $order, $id_payin );
@@ -404,7 +404,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 		$matches      = fn( $money ) => wc_format_decimal( $money['amount'] ?? 0, wc_get_price_decimals() ) === wc_format_decimal( $order->get_total(), wc_get_price_decimals() )
 			&& ( $money['currencyCode'] ?? '' ) === $order->get_currency();
 		// moneyRequired is what the shopper actually owed, and can be lower than requested (e.g. a short payment).
-		// shortcut: a moneyRequired in another currency also puts the order on hold, revisit if SYNQT converts currency.
+		// shortcut: a moneyRequired in another currency also puts the order on hold, revisit if Synqt converts currency.
 		$money_ok     = $matches( $payin['paymentRequested']['money'] ?? array() )
 			&& ( ! isset( $payin['paymentMethodResponse']['moneyRequired'] ) || $matches( $payin['paymentMethodResponse']['moneyRequired'] ) );
 		$wrong_system = 'no' === $this->get_option( 'testmode' ) && ! empty( $payin['process']['isTest'] );
@@ -413,10 +413,10 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 			case 'SUCCESS':
 				if ( $order->is_paid() ) {
 					if ( $order->get_transaction_id() !== $id_payin ) {
-						$order->add_order_note( sprintf( 'SYNQT payin %s also succeeded after this order was already paid. Check for a duplicate payment and refund it in the SYNQT back-office.', $id_payin ) );
+						$order->add_order_note( sprintf( 'Synqt payin %s also succeeded after this order was already paid. Check for a duplicate payment and refund it in the Synqt back-office.', $id_payin ) );
 					}
 				} elseif ( ! $money_ok || $wrong_system ) {
-					$order->update_status( 'on-hold', sprintf( 'SYNQT payin %s succeeded but its amount, currency or test flag does not match this order. Check before fulfilling.', $id_payin ) );
+					$order->update_status( 'on-hold', sprintf( 'Synqt payin %s succeeded but its amount, currency or test flag does not match this order. Check before fulfilling.', $id_payin ) );
 				} else {
 					$order->update_meta_data( self::ID_PAYIN_META, $id_payin );
 					$order->payment_complete( $id_payin );
@@ -427,7 +427,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 				// Ignore failures of earlier attempts; the shopper may have retried.
 				if ( $is_current && ! $order->is_paid() ) {
 					$reasons = wp_json_encode( $payin['process']['failureReasons'] ?? array() );
-					$order->update_status( 'failed', sprintf( 'SYNQT payin %1$s %2$s: %3$s', $id_payin, strtolower( $status ), $reasons ) );
+					$order->update_status( 'failed', sprintf( 'Synqt payin %1$s %2$s: %3$s', $id_payin, strtolower( $status ), $reasons ) );
 				}
 				break;
 		}
@@ -476,7 +476,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * Call the SYNQT API.
+	 * Call the Synqt API.
 	 *
 	 * @param string      $method  HTTP method.
 	 * @param string      $path    Path below the API base URL.
@@ -495,9 +495,9 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 			$headers['Authorization'] = 'Bearer ' . $token;
 		}
 
-		// A 429 from SYNQT slows every call from this site, not just the one that got it.
+		// A 429 from Synqt slows every call from this site, not just the one that got it.
 		if ( get_transient( 'synqt_backoff' ) ) {
-			return new WP_Error( 'synqt_rate_limited', 'SYNQT asked us to slow down; try again shortly.' );
+			return new WP_Error( 'synqt_rate_limited', 'Synqt asked us to slow down; try again shortly.' );
 		}
 
 		$response = wp_remote_request(
@@ -525,7 +525,7 @@ class WC_Gateway_Synqt extends WC_Payment_Gateway {
 
 		// The body is left out of the error: it can echo shopper details.
 		if ( $code < 200 || $code >= 300 ) {
-			return new WP_Error( 'synqt_api', sprintf( 'SYNQT API %1$s %2$s returned HTTP %3$d.', $method, $path, $code ) );
+			return new WP_Error( 'synqt_api', sprintf( 'Synqt API %1$s %2$s returned HTTP %3$d.', $method, $path, $code ) );
 		}
 
 		return is_array( $data ) ? $data : array();

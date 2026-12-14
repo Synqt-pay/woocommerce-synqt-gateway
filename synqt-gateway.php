@@ -1,10 +1,10 @@
 <?php
 /**
- * Plugin Name:       SYNQT Payments for WooCommerce
+ * Plugin Name:       Synqt Payments for WooCommerce
  * Plugin URI:        https://github.com/Synqt-pay/woocommerce-synqt-gateway
- * Description:       Accept payments through the SYNQT hosted payment page.
+ * Description:       Accept payments through the Synqt hosted payment page.
  * Version:           0.1.0
- * Author:            SYNQT
+ * Author:            Synqt
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
