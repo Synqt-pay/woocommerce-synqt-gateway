@@ -1,4 +1,9 @@
-# SYNQT Payments for WooCommerce
+<p align="center">
+  <img alt="SYNQT" src="assets/images/synqt-logo.svg#gh-light-mode-only" width="180">
+  <img alt="SYNQT" src="assets/images/synqt%20logo%20-%20white.svg#gh-dark-mode-only" width="180">
+</p>
+
+<h1 align="center">SYNQT Payments for WooCommerce</h1>
 
 > **Status: draft.** This plugin has not been tested against the live SYNQT platform and needs sign-off from a named SYNQT owner before it is given to any merchant.
 
