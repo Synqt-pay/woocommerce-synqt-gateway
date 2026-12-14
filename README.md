@@ -33,7 +33,7 @@ The callback and the shopper's return only trigger a status check. The order is 
 
 ## Installation
 
-1. Copy the `synqt-gateway` folder into `wp-content/plugins/`, or zip the folder and upload it under **Plugins > Add New Plugin > Upload Plugin**.
+1. Download `synqt-gateway-<version>.zip` from the latest [release](../../releases) and upload it under **Plugins > Add New Plugin > Upload Plugin**. Use that file, not GitHub's "Source code" download, which unpacks into a differently named folder and would install under the wrong slug.
 2. Activate **SYNQT Payments for WooCommerce** under **Plugins**. WooCommerce must already be active.
 
 ## Configuration
