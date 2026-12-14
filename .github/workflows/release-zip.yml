@@ -1,0 +1,26 @@
+name: Release zip
+
+# Attaches synqt-gateway-<tag>.zip to a published release, with the plugin
+# inside a synqt-gateway/ folder so WordPress installs it under that slug.
+# GitHub's own "Source code" archives use a different folder name.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name }}
+      - name: Build and attach the zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          git archive --prefix=synqt-gateway/ -o "synqt-gateway-${TAG}.zip" HEAD
+          gh release upload "$TAG" "synqt-gateway-${TAG}.zip"

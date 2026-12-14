@@ -1,4 +1,9 @@
-# SYNQT Payments for WooCommerce
+<p align="center">
+  <img alt="SYNQT" src="assets/images/synqt-logo.svg#gh-light-mode-only" width="180">
+  <img alt="SYNQT" src="assets/images/synqt%20logo%20-%20white.svg#gh-dark-mode-only" width="180">
+</p>
+
+<h1 align="center">SYNQT Payments for WooCommerce</h1>
 
 > **Status: draft.** This plugin has not been tested against the live SYNQT platform and needs sign-off from a named SYNQT owner before it is given to any merchant.
 
@@ -33,7 +38,7 @@ The callback and the shopper's return only trigger a status check. The order is 
 
 ## Installation
 
-1. Copy the `synqt-gateway` folder into `wp-content/plugins/`, or zip the folder and upload it under **Plugins > Add New Plugin > Upload Plugin**.
+1. Download `synqt-gateway-<version>.zip` from the latest [release](../../releases) and upload it under **Plugins > Add New Plugin > Upload Plugin**. Use that file, not GitHub's "Source code" download, which unpacks into a differently named folder and would install under the wrong slug.
 2. Activate **SYNQT Payments for WooCommerce** under **Plugins**. WooCommerce must already be active.
 
 ## Configuration
